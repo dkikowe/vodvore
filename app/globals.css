@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #111113;
+  --foreground: #e8dfd5;
+  --accent-start: #d6553a;
+  --accent-end: #f39a4a;
+  --neon: #2ce6c6;
 }
 
 @theme inline {
@@ -12,15 +15,118 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(214, 85, 58, 0.12), transparent 38%),
+    radial-gradient(circle at 82% 75%, rgba(243, 154, 74, 0.12), transparent 42%);
+}
+
+.text-accent-gradient {
+  background: linear-gradient(120deg, var(--accent-start), var(--accent-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-accent-gradient {
+  background: linear-gradient(120deg, var(--accent-start), var(--accent-end));
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(233, 218, 201, 0.09) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+.blob {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 9999px;
+  filter: blur(70px);
+  background: linear-gradient(120deg, var(--accent-start), var(--accent-end));
+  opacity: 0.22;
+}
+
+.metal-panel {
+  background: linear-gradient(145deg, rgba(44, 44, 49, 0.95), rgba(25, 25, 28, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.neon-glow {
+  box-shadow:
+    0 0 0 1px rgba(44, 230, 198, 0.35),
+    0 0 24px rgba(44, 230, 198, 0.32),
+    0 0 65px rgba(44, 230, 198, 0.18);
+}
+
+.blob-top {
+  top: -140px;
+  left: -110px;
+}
+
+.blob-bottom {
+  right: -100px;
+  bottom: 40px;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(120deg, var(--accent-start), var(--accent-end));
+  animation: pulse 1.7s infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.floating-card {
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(209, 120, 69, 0.45);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 10px rgba(209, 120, 69, 0);
+  }
+}
+
+@keyframes floatCard {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
